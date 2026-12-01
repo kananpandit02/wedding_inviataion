@@ -93,9 +93,81 @@ footer{border-top:1px solid #bd965855}
 .backtop{box-shadow:0 5px 20px #210d1544}
 @media(max-width:760px){nav.scrolled{height:56px}.hero-photo:hover img,.story-photo:hover img,.ritual:hover img,.venue-photo:hover img{transform:none}}
 
+
+/* EDITORIAL BENGALI WEDDING — refined, handcrafted visual direction */
+:root{--red:#641b2b;--deep:#281018;--gold:#aa8955;--gold2:#d9c69f;--ivory:#f7f1e7;--paper:#eee4d5;--ink:#2d2020;--muted:#766a61}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans)}
+.topline{height:3px;animation:none;background:linear-gradient(90deg,#4a1422,#c5a875,#f2e5c8,#c5a875,#4a1422)}
+nav{height:76px;background:#f7f1e7f5;border-bottom:1px solid #d7c7ae;box-shadow:none;padding-inline:clamp(18px,7vw,110px)}
+nav.scrolled{height:68px;box-shadow:0 5px 18px #2710180b}
+.brand{gap:13px}.seal{width:42px;height:42px;font-size:16px}
+.links a{font-size:9px;letter-spacing:.16em;color:#59434a}
+.hero{min-height:calc(100svh - 79px);padding:clamp(60px,8vw,105px) clamp(28px,9vw,130px);background:#35151f;isolation:isolate}
+.hero:before{inset:20px;border:1px solid #c9aa7166}.hero:after{inset:28px;border:1px solid #c9aa7133}
+.hero-grid{width:min(1180px,100%);grid-template-columns:1.05fr .78fr;gap:clamp(35px,8vw,120px)}
+.hero-grid>div:first-child{animation:heroRise .9s ease both}
+.hero .kicker,.kicker{font-size:9px;letter-spacing:.23em}
+.hero h1{font-size:clamp(58px,7vw,88px);line-height:1.3;text-shadow:none;animation:none;letter-spacing:0}
+.hero .sub{font-size:clamp(15px,1.5vw,18px);color:#e3d4bd}
+.hero-names{font-size:clamp(35px,4.5vw,58px);background:none;color:#e8d2a8;animation:none;text-shadow:none}
+.fullnames{font-size:9px;letter-spacing:.2em;color:#d4c1a5}
+.hero-date{margin-top:38px}.hero-date strong{font-size:24px}
+.hero-photo{aspect-ratio:4/5;max-height:570px;padding:8px;background:#f4ead8;border:1px solid #c7a66d;box-shadow:18px 18px 0 #c4a66d20,0 24px 55px #16080d55;animation:photoArrive 1s .1s ease both}
+.hero-photo:before{inset:16px;border:1px solid #c7a66d}
+.hero-photo:after{display:none}
+.hero-photo .fallback{inset:8px;background:radial-gradient(ellipse at 50% 42%,#8a4d54,#4a202b 72%);color:#f1dfbd;font-size:30px}
+.hero-photo .fallback:before{content:"";position:absolute;width:66%;aspect-ratio:1;border:1px solid #d9c08c88;border-radius:50%;box-shadow:0 0 0 12px #d9c08c0b,0 0 0 24px #d9c08c08}
+.alpana{opacity:.12;animation:none}.scrollhint{animation:none;color:#cbb995}
+section{padding:clamp(78px,9vw,118px) 24px}
+.section-head h2{font-size:clamp(32px,4vw,46px);color:var(--red)}
+.section-head h2:after{width:64px}
+.section-head p{font-size:16px;color:#87776c}
+.ornament{color:#a88a58;font-size:16px;letter-spacing:.35em}
+.invitation{background:#f7f1e7}
+.letter{max-width:790px;background:#fbf7ef;border:1px solid #d7c6a7;outline:1px solid #d7c6a755;box-shadow:0 16px 40px #33221a0b;padding:clamp(35px,6vw,66px)}
+.letter:before,.letter:after{font-size:28px;color:#b29460}
+.letter p{font-size:16px;line-height:2.15;color:#62534d}
+.story{background:#eee5d8}
+.story-grid{grid-template-columns:1.18fr .82fr .82fr;grid-template-rows:230px 230px;gap:14px}
+.story-photo{border:1px solid #c2a46d;padding:6px;background:#3c1b26;box-shadow:none}
+.story-photo .ph-fallback{inset:6px;background:linear-gradient(145deg,#75414a,#32141e);color:#ead9ba;font-size:19px}
+.date-section{background:#2b111b}
+.date-grid{border-color:#a98a5c66;background:#a98a5c66}
+.date-item{background:#351722;padding:34px 18px}
+.date-item:hover{background:#3c1c29}
+.date-item:after{display:none}
+.time{background:#241019;border-color:#a98a5c66}
+.time strong{color:#ead5aa}
+.rituals{background:#f7f1e7}
+.ritual-grid{gap:16px}
+.ritual{border:1px solid #d7c6a7;background:#fbf8f1;padding:8px 8px 23px;box-shadow:none}
+.ritual-photo{background:#43202b}
+.ritual h3{font-size:21px}
+.ritual p{font-size:11px}
+.venue{background:#eee5d8}
+.venue-photo{border:1px solid #c2a46d;background:#3b1a25;padding:7px}
+.venue-copy h2{font-size:37px}
+.map{background:#641b2b;border-color:#b89a67;letter-spacing:.16em}
+.rsvp{background:#32131e}
+.rsvp:after{display:none}
+.rsvp:before{inset:18px;border:1px solid #c2a46d55}
+.rsvp .message{font-size:16px;line-height:2.15}
+footer{background:#1e0c13;border-top:1px solid #9f805455;letter-spacing:.15em}
+.petal-layer{display:none}
+.reveal{transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.story-photo,.ritual,.date-item{transition:transform .35s ease,box-shadow .35s ease}
+.story-photo:hover,.ritual:hover{transform:translateY(-4px);box-shadow:0 12px 28px #2d171c14}
+.story-photo img,.ritual-photo img,.venue-photo img{transition:transform .6s ease}
+.story-photo:hover img,.ritual:hover img,.venue-photo:hover img{transform:scale(1.025)}
+.time:hover{transform:translateY(-3px);border-color:#d4bd91}
+.backtop{background:#641b2b;border-color:#b89a67}
+@media(max-width:760px){.hero-grid{gap:38px}.hero-photo{width:min(78%,390px)}.story-grid{grid-template-rows:225px 155px}}
+@media(max-width:520px){nav{height:64px}.hero{min-height:0;padding:65px 28px 78px}.hero h1{font-size:57px}.hero-photo{width:86%;max-height:390px}.story-grid{grid-template-rows:195px 130px}.links a{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
 </style></head>
 <body>
-<div class="topline"></div><div class="petal-layer" id="petals" aria-hidden="true"></div>
+<div class="topline"></div>
 <nav><a class="brand" href="#home"><span class="seal">K&amp;P</span><span>KANAN &amp; PAYEL</span></a><div class="links"><a href="#invitation">Invitation</a><a href="#story">Our story</a><a href="#date">Date</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></div><span class="nav-date">21 · 11 · 2027</span></nav>
 <header class="hero" id="home"><span class="alpana a">আল্পনা</span><span class="alpana b">❀</span><div class="hero-grid">
 <div><div class="kicker">পরিবারবর্গের আশীর্বাদে · With our families</div><h1>শুভ বিবাহ</h1><p class="sub bn">দুটি হৃদয়ের এক নতুন পথচলার শুভক্ষণে<br>আপনাদের সাদর আমন্ত্রণ</p><div class="hero-names">Kanan <i>♥</i> Payel</div><div class="fullnames">KANAN PANDIT &nbsp;·&nbsp; PAYEL BHUNIA</div><div class="hero-date"><div><strong>21 November 2027</strong><small>রাত ১১টা · Golar, Keshpur, Paschim Medinipur</small></div></div></div>
@@ -127,10 +199,10 @@ footer{border-top:1px solid #bd965855}
 const weddingDate=new Date("2027-11-21T23:00:00+05:30").getTime();
 function updateCountdown(){const d=weddingDate-Date.now(),ids=["days","hours","minutes","seconds"];if(d<=0){ids.forEach(x=>document.getElementById(x).textContent="00");return}const v=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];ids.forEach((x,i)=>document.getElementById(x).textContent=String(v[i]).padStart(2,"0"))}updateCountdown();setInterval(updateCountdown,1000);
 const music=document.getElementById("weddingMusic");async function playMusic(){try{await music.play()}catch(e){const retry=()=>music.play().catch(()=>{});document.addEventListener("pointerdown",retry,{once:true});document.addEventListener("keydown",retry,{once:true})}}playMusic();
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!reduce){const layer=document.getElementById("petals");for(let i=0;i<13;i++){const p=document.createElement("i");p.className="petal";p.style.left=Math.random()*100+"%";p.style.animationDuration=16+Math.random()*15+"s";p.style.animationDelay=-Math.random()*25+"s";layer.appendChild(p)}}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if("IntersectionObserver"in window&&!reduce){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");ob.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(x=>ob.observe(x))}else document.querySelectorAll(".reveal").forEach(x=>x.classList.add("visible"));
 
-/* Cinematic scroll, nav and ambient motion */
+/* Refined editorial navigation and scroll behavior */
 const navBar=document.querySelector("nav");
 const syncNav=()=>navBar.classList.toggle("scrolled",window.scrollY>35);
 syncNav();addEventListener("scroll",syncNav,{passive:true});
@@ -138,7 +210,7 @@ if(!reduce){
   document.querySelectorAll(".ritual,.date-item,.story-photo").forEach((el,i)=>{el.style.transitionDelay=(i%3)*65+"ms"});
   const hero=document.querySelector(".hero");
   let ticking=false;
-  addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=Math.min(window.scrollY,450);hero.style.backgroundPosition="center "+(y*.12)+"px";ticking=false})},{passive:true});
+  addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=Math.min(window.scrollY,450);ticking=false})},{passive:true});
 }
 
 const topLink=document.querySelector(".backtop");addEventListener("scroll",()=>topLink.classList.toggle("show",scrollY>450),{passive:true});
