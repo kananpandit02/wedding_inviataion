@@ -93,6 +93,29 @@ footer{border-top:1px solid #bd965855}
 .backtop{box-shadow:0 5px 20px #210d1544}
 @media(max-width:760px){nav.scrolled{height:56px}.hero-photo:hover img,.story-photo:hover img,.ritual:hover img,.venue-photo:hover img{transform:none}}
 
+
+/* CLEAR, HIGH-VISIBILITY NAVIGATION */
+nav{min-height:76px;height:auto;gap:18px;padding-top:10px;padding-bottom:10px}
+.links{align-items:center;gap:7px;padding:6px;border:1px solid #d6bd91;border-radius:999px;background:#fffaf2;box-shadow:0 5px 18px #32121b12}
+.links a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 15px;border-radius:999px;color:#57202c;font-size:11px;font-weight:800;letter-spacing:.075em;transition:background .2s,color .2s,transform .2s}
+.links a:hover,.links a:focus-visible,.links a.active{background:var(--red);color:#fff0d1;outline:none;transform:translateY(-1px)}
+.links a:focus-visible{box-shadow:0 0 0 3px #bd965866}
+.nav-date{white-space:nowrap;font-weight:600}
+@media(max-width:900px){
+ nav{flex-wrap:wrap;justify-content:space-between;row-gap:8px;padding:10px 18px}
+ .links{order:3;flex:1 0 100%;justify-content:center;gap:5px}
+ .links a{font-size:10px;padding:0 13px;min-height:36px}
+}
+@media(max-width:520px){
+ nav{padding:9px 10px 11px;row-gap:8px}
+ .brand{gap:7px}.brand .seal{width:34px;height:34px}
+ .brand span:last-child{font-size:10px;letter-spacing:.1em}
+ .nav-date{font-size:11px}
+ .links{width:100%;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;white-space:nowrap;border-radius:14px;padding:5px;gap:4px}
+ .links::-webkit-scrollbar{display:none}
+ .links a{flex:0 0 auto;min-height:38px;padding:0 12px;font-size:10px;letter-spacing:.04em}
+}
+
 </style></head>
 <body>
 <div class="topline"></div><div class="petal-layer" id="petals" aria-hidden="true"></div>
@@ -142,4 +165,19 @@ if(!reduce){
 }
 
 const topLink=document.querySelector(".backtop");addEventListener("scroll",()=>topLink.classList.toggle("show",scrollY>450),{passive:true});
+
+/* Highlight the section currently being viewed */
+const navAnchors=[...document.querySelectorAll(".links a")];
+const navSections=navAnchors.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+if("IntersectionObserver" in window){
+ const navObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    navAnchors.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id));
+   }
+  });
+ },{rootMargin:"-25% 0px -60% 0px",threshold:0});
+ navSections.forEach(section=>navObserver.observe(section));
+}
+
 </script></body></html>
