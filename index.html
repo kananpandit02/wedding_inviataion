@@ -201,6 +201,7 @@ nav{border-bottom:2px solid #bd965866}
 .letter:before,.letter:after{color:#e4c17f}
 
 /* CINEMATIC WEDDING ENTRANCE */
+body.intro-lock{overflow:hidden}
 #grandOpening{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#241018;color:#f8e8c7;isolation:isolate;animation:introFade .9s ease 3.35s forwards}
 #grandOpening .curtain{position:absolute;inset:0 50% 0 0;background:linear-gradient(110deg,#260d17,#641c28 55%,#8a3b46);z-index:2;box-shadow:18px 0 45px #10070b88;animation:curtainLeft 2.1s cubic-bezier(.77,0,.18,1) 1.15s forwards}
 #grandOpening .curtain.right{inset:0 0 0 50%;background:linear-gradient(250deg,#260d17,#641c28 55%,#8a3b46);box-shadow:-18px 0 45px #10070b88;animation:curtainRight 2.1s cubic-bezier(.77,0,.18,1) 1.15s forwards}
@@ -219,7 +220,7 @@ nav{border-bottom:2px solid #bd965866}
 @keyframes introFade{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#grandOpening{animation:none;opacity:0;visibility:hidden}#grandOpening .curtain,#grandOpening .curtain.right{animation:none}}
 </style></head>
-<body>
+<body class="intro-lock">
 <div id="grandOpening" aria-label="Wedding invitation opening animation"><div class="curtain"></div><div class="curtain right"></div><div class="intro-center"><div class="intro-emblem">শ্রী</div><div class="intro-kicker">A royal Bengali wedding invitation</div><h2>কানন <span style="color:#d9b879">♥</span> পায়েল</h2><div class="intro-sub">Two hearts · One beautiful forever</div><div class="intro-rule"></div><div class="intro-date">২১ নভেম্বর ২০২৭ · ১১:০০ PM</div></div><button class="intro-skip" type="button" aria-label="Skip opening animation">Skip intro ✦</button></div>
 
 <div class="topline"></div><div class="petal-layer" id="petals" aria-hidden="true"></div>
@@ -286,5 +287,5 @@ if("IntersectionObserver" in window){
 
 
 /* Grand cinematic entrance: curtains part on every fresh visit */
-(()=>{const intro=document.getElementById("grandOpening");if(!intro)return;const close=()=>intro.classList.add("done");const skip=intro.querySelector(".intro-skip");skip.addEventListener("click",close);window.setTimeout(close,4700);})();
+(()=>{const intro=document.getElementById("grandOpening");if(!intro)return;const close=()=>{intro.classList.add("done");document.body.classList.remove("intro-lock");window.scrollTo({top:0,left:0,behavior:"instant"});};const skip=intro.querySelector(".intro-skip");skip.addEventListener("click",close);window.setTimeout(close,4700);})();
 </script></body></html>
