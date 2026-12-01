@@ -44,10 +44,56 @@ footer{text-align:center;padding:28px 15px;color:#90796e;font-size:.75rem;line-h
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:650px){.cards{grid-template-columns:1fr}.events{grid-template-columns:1fr}nav{gap:13px}nav a{font-size:.68rem}.hero-content{padding:34px 18px}.timebox{min-width:68px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* --- Cinematic wedding refresh --- */
+:root{--wine:#48101f;--wine2:#7b3040;--gold:#c49a55;--gold-light:#f2dfb5;--cream:#fffaf0;--paper:#f5ead5}
+body{overflow-x:hidden}
+.hero{isolation:isolate;background:radial-gradient(ellipse at 50% 36%,#8a4050 0%,#5a1b2a 48%,#2b0b15 100%)}
+.hero:before{inset:13px;border:1px solid #e4c27e;animation:frameGlow 5s ease-in-out infinite}
+.hero:after{inset:22px;border:1px solid #e4c27e66}
+@keyframes frameGlow{0%,100%{opacity:.45}50%{opacity:1;box-shadow:inset 0 0 28px #d9b66b18,0 0 24px #d9b66b18}}
+.hero-content{animation:heroRise 1.35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroRise{from{opacity:0;transform:translateY(35px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.hero h1{text-shadow:0 4px 28px #f1d59a35;animation:titleGlow 4s ease-in-out infinite}
+@keyframes titleGlow{0%,100%{text-shadow:0 0 8px #e9c77a20}50%{text-shadow:0 0 28px #e9c77a70}}
+.lotus{animation:lotusPulse 4s ease-in-out infinite}
+@keyframes lotusPulse{0%,100%{opacity:.72;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
+.scroll-hint{animation:hintFloat 2s ease-in-out infinite}
+@keyframes hintFloat{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(6px);opacity:1}}
+nav{box-shadow:0 5px 22px #3c10140c}
+nav a{position:relative;padding:3px 0}
+nav a:after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+nav a:hover:after{transform:scaleX(1);transform-origin:left}
+.info-card,.event,.venue-card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.info-card:hover,.event:hover,.venue-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px #51202a16;border-color:#c49a55}
+.countdown .timebox{transition:transform .25s ease}
+.countdown .timebox:hover{transform:translateY(-4px)}
+.photo-section{background:linear-gradient(145deg,#fffaf0,#f2e4ca 55%,#fff8e9);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.photo-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:15px;margin:32px auto 0;max-width:850px}
+.photo-slot{min-height:270px;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;border:1px solid #c9a86b;background:linear-gradient(145deg,#5b1a2a,#8a4851 52%,#3b111e);box-shadow:0 12px 30px #40121c18;color:#f6e4bd}
+.photo-slot:first-child{min-height:390px;grid-row:span 2}
+.photo-slot:before{content:"";position:absolute;inset:9px;border:1px solid #e5c78388;pointer-events:none}
+.photo-slot:after{content:"✦   ❀   ✦";position:absolute;bottom:25px;left:0;right:0;color:#e5c783;font-size:1rem;letter-spacing:.35em;opacity:.8}
+.photo-slot .photo-inner{position:relative;z-index:1;padding:20px}
+.photo-slot .photo-icon{font-size:2.4rem;display:block;margin-bottom:12px;color:#f0d49a}
+.photo-slot strong{display:block;font:normal 1.2rem "Tiro Bangla",serif}
+.photo-slot small{display:block;margin-top:8px;color:#efdbb6;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.photo-note{text-align:center;color:var(--muted);font-size:.78rem;margin-top:18px}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.petal{position:absolute;top:-35px;width:11px;height:17px;border-radius:80% 10% 80% 10%;background:linear-gradient(145deg,#f1d8a4,#b77b68);opacity:0;animation:petalFall linear infinite;filter:drop-shadow(0 2px 2px #3b101322)}
+@keyframes petalFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}10%{opacity:.55}85%{opacity:.45}100%{transform:translate3d(90px,110vh,0) rotate(600deg);opacity:0}}
+.reveal{transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{transform:translateY(0)}
+.ornament-divider{animation:dividerShine 5s ease-in-out infinite}
+@keyframes dividerShine{0%,100%{opacity:.65}50%{opacity:1;text-shadow:0 0 12px #c49a5570}}
+@media(max-width:650px){.photo-grid{grid-template-columns:1fr 1fr;gap:10px}.photo-slot{min-height:190px}.photo-slot:first-child{grid-column:1/-1;grid-row:auto;min-height:290px}.photo-slot strong{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.petals{display:none}.hero-content{animation:none}.hero h1,.lotus,.scroll-hint{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="topline"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
 <header class="hero" id="home">
  <div class="mandala" aria-hidden="true">❋</div>
  <div class="hero-content">
@@ -65,7 +111,7 @@ footer{text-align:center;padding:28px 15px;color:#90796e;font-size:.75rem;line-h
  <div class="scroll-hint">Scroll to explore &nbsp; ↓</div>
 </header>
 <nav aria-label="Main navigation">
- <a href="#invitation">নিমন্ত্রণ</a><a href="#details">DATE & TIME</a><a href="#events">অনুষ্ঠান</a><a href="#venue">VENUE</a><a href="#rsvp">RSVP</a>
+ <a href="#invitation">নিমন্ত্রণ</a><a href="#our-moments">আমাদের মুহূর্ত</a><a href="#details">DATE & TIME</a><a href="#events">অনুষ্ঠান</a><a href="#venue">VENUE</a><a href="#rsvp">RSVP</a>
 </nav>
 <main>
 <section id="invitation">
@@ -80,6 +126,21 @@ footer{text-align:center;padding:28px 15px;color:#90796e;font-size:.75rem;line-h
   </div>
  </div>
 </section>
+
+<section class="photo-section" id="our-moments">
+ <div class="wrap reveal">
+  <div class="eyebrow">A little glimpse of our forever</div>
+  <h2 class="heading">আমাদের কিছু মুহূর্ত</h2>
+  <div class="ornament-divider">❀</div>
+  <div class="photo-grid" aria-label="Couple photo gallery placeholders">
+   <div class="photo-slot"><div class="photo-inner"><span class="photo-icon">♡</span><strong>আমাদের গল্প</strong><small>Main couple photograph · Coming soon</small></div></div>
+   <div class="photo-slot"><div class="photo-inner"><span class="photo-icon">✧</span><strong>একসাথে</strong><small>Photo 02 · Coming soon</small></div></div>
+   <div class="photo-slot"><div class="photo-inner"><span class="photo-icon">❀</span><strong>ভালোবাসার মুহূর্ত</strong><small>Photo 03 · Coming soon</small></div></div>
+  </div>
+  <p class="photo-note">Our photographs will be added here soon.</p>
+ </div>
+</section>
+
 <section class="paper" id="details">
  <div class="wrap reveal">
   <div class="eyebrow">Save the date</div><h2 class="heading">শুভদিন ও সময়</h2>
@@ -144,6 +205,18 @@ function updateCountdown(){
  ids.forEach((id,i)=>document.getElementById(id).textContent=String(v[i]).padStart(2,"0"));
 }
 updateCountdown();setInterval(updateCountdown,1000);
+// Lightweight falling-petal ambience; respects reduced-motion preferences.
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const layer=document.getElementById("petals");
+ for(let i=0;i<16;i++){
+  const p=document.createElement("span");p.className="petal";
+  p.style.left=(Math.random()*100)+"%";
+  p.style.animationDuration=(12+Math.random()*15)+"s";
+  p.style.animationDelay=(-Math.random()*24)+"s";
+  p.style.transform="scale("+(0.55+Math.random()*.8)+")";
+  layer.appendChild(p);
+ }
+}
 const music=document.getElementById("weddingMusic");
 // Try autoplay immediately. If the browser blocks sound, start on the guest's
 // first interaction anywhere on the page (no visible music button).
