@@ -97,12 +97,14 @@ section{padding:clamp(76px,9vw,116px) 24px}
 .ritual-card{padding:8px 8px 23px;background:var(--paper);border:1px solid var(--line);text-align:center;transition:transform .3s,box-shadow .3s}
 .ritual-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #2d171c14}
 .ritual-image{height:190px;position:relative;overflow:hidden;background:linear-gradient(145deg,#814852,#3b1b26)}
+.ritual-image.empty:after,.venue-photo.empty:after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#ead9b9;font:clamp(20px,3vw,27px) var(--bn);background:radial-gradient(ellipse at center,#82515a 0%,#4b202c 72%,#32141e 100%);border:1px solid #b08b51;outline:1px solid #b08b5166;outline-offset:-12px}
+.ritual-image.empty:before,.venue-photo.empty:before{content:'✧  ❧  ✧';position:absolute;z-index:2;top:18px;left:0;right:0;text-align:center;color:#e2cda5;letter-spacing:.4em;font-size:16px}
 .ritual-image img{width:100%;height:100%;object-fit:cover;display:block}
 .ritual-card h3{font:21px var(--bn);font-weight:400;color:var(--wine);margin:18px 0 7px}
 .ritual-card p{font-size:10px;line-height:1.8;color:var(--muted);margin:0}
 .venue-section{background:#eee5d8}
 .venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center;margin-top:40px}
-.venue-photo{height:350px;padding:8px;border:1px solid var(--gold);background:#3b1a25}
+.venue-photo{height:350px;padding:8px;border:1px solid var(--gold);background:#3b1a25;position:relative;overflow:hidden}
 .venue-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .venue-copy h3{font:36px var(--bn);font-weight:400;color:var(--wine);margin:12px 0}
 .venue-copy .place-en{font:24px var(--serif);color:var(--wine)}
@@ -206,13 +208,13 @@ footer strong{display:block;margin-bottom:10px;font:23px var(--bn);color:#e8d5b2
 <section class="ritual-section"><div class="container reveal">
 <div class="section-heading"><div class="eyebrow">The wedding festivities</div><h2>বাঙালি বিয়ের অনুষ্ঠান</h2><p>Celebrating traditions close to our hearts</p></div>
 <div class="ritual-grid">
-<article class="ritual-card"><div class="ritual-image"><img src="images/gaye-holud.jpg" alt="Gaye Holud ceremony"></div><h3>গায়ে হলুদ</h3><p>Gaye Holud · Date and details to be announced</p></article>
-<article class="ritual-card"><div class="ritual-image"><img src="images/wedding-rituals.jpg" alt="Bengali wedding rituals"></div><h3>শুভ বিবাহ</h3><p>Wedding ceremony · 21 November 2027 · 11:00 PM</p></article>
-<article class="ritual-card"><div class="ritual-image"><img src="images/bou-bhat.jpg" alt="Bou Bhat celebration"></div><h3>বৌভাত</h3><p>Bou Bhat · Date and details to be announced</p></article>
+<article class="ritual-card"><div class="ritual-image empty" data-label="গায়ে হলুদ"><img src="images/gaye-holud.jpg" alt="Gaye Holud ceremony" onload="this.parentElement.classList.remove('empty')" onerror="this.style.display='none'"></div><h3>গায়ে হলুদ</h3><p>Gaye Holud · Date and details to be announced</p></article>
+<article class="ritual-card"><div class="ritual-image empty" data-label="শুভ বিবাহ"><img src="images/wedding-rituals.jpg" alt="Bengali wedding rituals" onload="this.parentElement.classList.remove('empty')" onerror="this.style.display='none'"></div><h3>শুভ বিবাহ</h3><p>Wedding ceremony · 21 November 2027 · 11:00 PM</p></article>
+<article class="ritual-card"><div class="ritual-image empty" data-label="বৌভাত"><img src="images/bou-bhat.jpg" alt="Bou Bhat celebration" onload="this.parentElement.classList.remove('empty')" onerror="this.style.display='none'"></div><h3>বৌভাত</h3><p>Bou Bhat · Date and details to be announced</p></article>
 </div></div></section>
 <section class="venue-section" id="venue"><div class="container reveal">
 <div class="section-heading"><div class="eyebrow">The wedding destination</div><h2>বিবাহের স্থান</h2><p>We look forward to welcoming you</p></div>
-<div class="venue-grid"><div class="venue-photo"><img src="images/venue.jpg" alt="Wedding venue in Golar, Keshpur"></div>
+<div class="venue-grid"><div class="venue-photo empty" data-label="বিবাহের স্থান · গোলার, কেশপুর"><img src="images/venue.jpg" alt="Wedding venue in Golar, Keshpur" onload="this.parentElement.classList.remove('empty')" onerror="this.style.display='none'"></div>
 <div class="venue-copy"><div class="eyebrow">Our celebration</div><h3>গোলার, কেশপুর</h3><div class="place-en">Golar, Keshpur</div><p>Paschim Medinipur, West Bengal – 721260, India</p><p class="bn">আপনাদের সাদর আমন্ত্রণ রইল। আপনাদের উপস্থিতিতে আমাদের আনন্দ পূর্ণতা পাবে।</p>
 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Golar%2C+Keshpur%2C+Paschim+Medinipur%2C+West+Bengal+721260" target="_blank" rel="noopener">Open Google Maps ↗</a>
 <p class="venue-note">Exact venue / nearby landmark will be shared soon.</p></div></div>
