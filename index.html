@@ -67,6 +67,28 @@ footer{background:#1d0c12;text-align:center;color:#a99781;padding:30px 20px;font
 @media(prefers-reduced-motion:reduce){.cinematic-intro{display:none}.mandala{animation:none}}
 @media(max-width:540px){.hero:before{inset:18px 6%}.hero:after{inset:30px 8%}}
 
+
+/* Royal name treatment and premium invitation details */
+.names{font:700 clamp(48px,7.2vw,86px)/1.08 var(--serif);font-weight:700;letter-spacing:-.045em;color:#fff0d5;margin:25px 0 10px;text-shadow:0 3px 0 #6b3d36,0 7px 25px #10060a,0 0 34px #e0bd7b55;position:relative;width:fit-content;max-width:100%;padding:0 0 17px}
+.names:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#d9b878 18%,#f4e3bd 50%,#d9b878 82%,transparent);box-shadow:0 0 13px #d9b87888}
+.names i{font-size:.72em;color:#e3c17f;font-weight:400;padding:0 12px;text-shadow:0 0 20px #e3c17f99}
+.full-names{font-size:11px;font-weight:700;letter-spacing:.28em;color:#f0dcb8;text-shadow:0 2px 8px #160910}
+.hero-kicker{font-weight:700;text-shadow:0 4px 24px #12070c99}
+.hero-copy{position:relative}
+.royal-label{display:inline-flex;align-items:center;gap:10px;border:1px solid #c8a46a88;padding:9px 15px;margin-top:20px;color:#e9d4aa;background:#2b121d66;font-size:8px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.royal-label:before,.royal-label:after{content:"✦";font-size:9px;color:#d6b574}
+.hero-date strong{font-weight:700;text-shadow:0 0 18px #e3c17f44}
+.hero-emblem{filter:drop-shadow(0 14px 28px #12070c66)}
+.mandala{border-width:2px;box-shadow:0 0 0 9px #d8bd8c12,0 0 0 22px #d8bd8c09,0 0 90px #d8bd8c33,inset 0 0 65px #d8bd8c1b}
+.monogram{font-weight:600;text-shadow:0 3px 22px #e6c98b77}
+.invite-card{box-shadow:0 22px 55px #51331b12}
+.invite-couple{font-weight:700;text-shadow:0 1px 0 #fff}
+.section-seal{width:54px;height:54px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;color:var(--gold);font:italic 18px var(--serif);box-shadow:0 0 0 5px #bd986015}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:25;width:43px;height:43px;display:grid;place-items:center;border:1px solid #c7a36a;background:#321722;color:#f0d9aa;text-decoration:none;font-size:19px;box-shadow:0 8px 22px #1c0b1233;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+.back-top.show{opacity:1;visibility:visible;transform:none}
+@media(max-width:780px){.names{margin-left:auto;margin-right:auto;font-size:clamp(48px,10vw,70px)}.full-names{line-height:2}.royal-label{margin-top:17px}}
+@media(max-width:540px){.names{font-size:clamp(43px,11vw,57px);letter-spacing:-.04em}.names i{padding:0 5px}.full-names{font-size:8px;letter-spacing:.2em}.royal-label{font-size:7px;padding:8px 11px}}
+
 </style>
 </head>
 <body>
@@ -74,7 +96,7 @@ footer{background:#1d0c12;text-align:center;color:#a99781;padding:30px 20px;font
 <div class="top-rule"></div><div class="petal-layer" id="petals" aria-hidden="true"></div>
 <nav class="nav" aria-label="Main navigation">
 <a class="brand" href="#home"><span class="brand-seal">K&amp;P</span><span class="brand-word">KANAN &amp; PAYEL</span></a>
-<div class="nav-links"><a href="#invitation">Invitation</a><a href="#moments">Moments</a><a href="#celebration">Date</a><a href="#venue">Venue</a></div>
+<div class="nav-links"><a href="#invitation">Invitation</a><a href="#moments">Moments</a><a href="#celebration">Date</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></div>
 <span class="nav-date">21 · 11 · 2027</span>
 </nav>
 <header class="hero" id="home">
@@ -86,6 +108,7 @@ footer{background:#1d0c12;text-align:center;color:#a99781;padding:30px 20px;font
 <p class="hero-sub">দুটি হৃদয়ের এক নতুন পথচলার শুভক্ষণে<br>আপনাদের সাদর আমন্ত্রণ</p>
 <div class="names">Kanan <i>&amp;</i> Payel</div>
 <div class="full-names">KANAN PANDIT &nbsp;·&nbsp; PAYEL BHUNIA</div>
+<div class="royal-label">A royal celebration of two families</div>
 <div class="hero-date"><div><strong>21 November 2027</strong><span>Sunday · 11:00 PM · West Bengal</span></div></div>
 </div>
 <div class="hero-emblem" aria-label="K and P wedding monogram">
@@ -96,7 +119,7 @@ footer{background:#1d0c12;text-align:center;color:#a99781;padding:30px 20px;font
 </header>
 <main>
 <section class="invite" id="invitation"><div class="wrap reveal">
-<div class="kicker">With love and blessings</div><h2 class="heading">সস্নেহ নিমন্ত্রণ</h2><div class="ornament">❧ ❀ ❧</div>
+<div class="section-seal">K&amp;P</div><div class="kicker">With love and blessings</div><h2 class="heading">সস্নেহ নিমন্ত্রণ</h2><div class="ornament">❧ ❀ ❧</div>
 <div class="invite-card"><div class="ganesh">শ্রীশ্রী গণেশায় নমঃ</div>
 <p>পরম করুণাময়ের আশীর্বাদে এবং দুই পরিবারের স্নেহ-ভালোবাসায় আমাদের শুভ বিবাহের আয়োজন করা হয়েছে। এই আনন্দের দিনে আপনাদের সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করার জন্য আন্তরিক অনুরোধ জানাই।</p>
 <p class="english">With immense joy and gratitude, we invite you to celebrate the wedding of</p>
@@ -145,12 +168,14 @@ footer{background:#1d0c12;text-align:center;color:#a99781;padding:30px 20px;font
 <p>আপনাদের উপস্থিতিই আমাদের আনন্দকে পূর্ণতা দেবে।</p>
 </div></section>
 </main>
-<footer><strong>কানন ♥ পায়েল</strong>MADE WITH LOVE · 21 NOVEMBER 2027</footer>
+<footer><strong>কানন ♥ পায়েল</strong>MADE WITH LOVE · 21 NOVEMBER 2027<br><span style="display:block;margin-top:10px;color:#c4a978;letter-spacing:.12em">KANAN PANDIT ✦ PAYEL BHUNIA</span></footer>
+<a class="back-top" href="#home" aria-label="Back to top">↑</a>
 <audio id="weddingMusic" autoplay loop preload="auto" playsinline><source src="wedding-shehnai.mp3" type="audio/mpeg"></audio>
 <script>
 const weddingDate=new Date("2027-11-21T23:00:00+05:30").getTime();
 function updateCountdown(){const diff=weddingDate-Date.now(),ids=["days","hours","minutes","seconds"];if(diff<=0){ids.forEach(id=>document.getElementById(id).textContent="00");return}const vals=[Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)];ids.forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,"0"))}
 updateCountdown();setInterval(updateCountdown,1000);
+const backTop=document.querySelector(".back-top");window.addEventListener("scroll",()=>backTop.classList.toggle("show",window.scrollY>520),{passive:true});
 const music=document.getElementById("weddingMusic");
 async function startMusic(){try{await music.play()}catch(e){const resume=async()=>{try{await music.play()}catch(_){}};document.addEventListener("pointerdown",resume,{once:true});document.addEventListener("keydown",resume,{once:true})}}
 startMusic();
