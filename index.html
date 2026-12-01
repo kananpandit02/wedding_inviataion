@@ -41,9 +41,36 @@ footer{background:#1d0c12;text-align:center;color:#a99781;padding:30px 20px;font
 @media(max-width:780px){.hero-inner{grid-template-columns:1fr;gap:20px;text-align:center}.eyebrow{justify-content:center}.hero-emblem{min-height:280px}.mandala{width:min(58vw,300px)}.hero-date{justify-content:center}.date-cards{grid-template-columns:1fr}.date-card{min-height:135px}.venue-grid{grid-template-columns:1fr;gap:28px}.venue-art{min-height:250px}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:230px 160px}.photo-slot:first-child{grid-column:1/-1;grid-row:auto}.story-head{display:block;text-align:center}.story-head .kicker,.story-head .heading{text-align:center}.story-note{margin:12px auto 0;text-align:center}.nav-date{display:none}}
 @media(max-width:540px){.nav{height:62px;padding:0 15px}.brand-word{font-size:11px}.nav-links{gap:10px}.nav-links a{font-size:7px;letter-spacing:.07em}.hero{min-height:790px;padding:55px 25px 85px}.hero-kicker{font-size:58px}.names{font-size:38px}.hero-emblem{min-height:245px}.mandala{width:215px}.hero-foot{font-size:7px;letter-spacing:.1em;bottom:28px}.gallery{grid-template-rows:210px 145px}.event{grid-template-columns:1fr 40px 1fr;min-height:155px}.event-card{padding:15px 11px}.event-card h3{font-size:16px}.event-card p{font-size:9px}.event-node{width:31px;height:31px}.time{width:73px}.time strong{font-size:27px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.petal-layer{display:none}}
+
+/* Cinematic palace arrival */
+.cinematic-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#1d0c12;overflow:hidden;animation:intro-away 1s 3.25s forwards;pointer-events:none}
+.cinematic-intro:before{content:"";position:absolute;inset:14px;border:1px solid #c7a36a88;z-index:4}
+.intro-door{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#1c0b12,#4b1e2d 65%,#2c111b);border:1px solid #bd9860;box-shadow:inset 0 0 55px #12070b;z-index:2}
+.intro-door.left{left:0;transform-origin:left;animation:door-left 2.1s 1s cubic-bezier(.7,0,.2,1) forwards}
+.intro-door.right{right:0;transform-origin:right;animation:door-right 2.1s 1s cubic-bezier(.7,0,.2,1) forwards}
+.intro-door:before{content:"";position:absolute;inset:22px;border:1px solid #c7a36a88}
+.intro-door:after{content:"";position:absolute;inset:42px 18%;border:1px solid #c7a36a55;border-radius:48% 48% 0 0}
+.intro-seal{position:relative;z-index:5;text-align:center;color:#efd9a9;animation:seal-glow 1.5s ease-in-out infinite alternate}
+.intro-seal b{display:block;font:italic clamp(60px,10vw,100px) var(--serif);font-weight:400;letter-spacing:-.12em;padding-right:.12em;text-shadow:0 0 28px #d4ad66aa}
+.intro-seal span{display:block;margin-top:18px;font-size:9px;letter-spacing:.35em;text-transform:uppercase}
+@keyframes door-left{to{transform:perspective(900px) rotateY(-95deg);opacity:.15}}
+@keyframes door-right{to{transform:perspective(900px) rotateY(95deg);opacity:.15}}
+@keyframes intro-away{to{opacity:0;visibility:hidden}}
+@keyframes seal-glow{to{filter:drop-shadow(0 0 16px #d7b77b88);transform:scale(1.035)}}
+.hero{background:radial-gradient(ellipse at 50% 38%,#805064 0,#542738 32%,#321722 67%,#1f0e15 100%)}
+.hero:before{inset:28px 9%;border:1px solid #d5b77b77;border-radius:48% 48% 0 0;box-shadow:0 0 0 12px #d5b77b0b,0 0 90px #d5b77b12}
+.hero:after{inset:42px 11%;border:1px solid #d5b77b33;border-radius:48% 48% 0 0}
+.hero-pattern{opacity:.18;background-image:radial-gradient(ellipse at 50% 50%,transparent 0 80px,#d8bd8c 81px,transparent 82px),radial-gradient(ellipse at 50% 50%,transparent 0 118px,#d8bd8c 119px,transparent 120px),linear-gradient(90deg,transparent 49.8%,#d8bd8c22 50%,transparent 50.2%);background-size:410px 410px,410px 410px,100% 100%;background-position:center}
+.mandala{animation:mandala-turn 70s linear infinite}
+@keyframes mandala-turn{to{transform:rotate(360deg)}}
+.hero-copy{animation:rise 1.1s .25s both}
+@media(prefers-reduced-motion:reduce){.cinematic-intro{display:none}.mandala{animation:none}}
+@media(max-width:540px){.hero:before{inset:18px 6%}.hero:after{inset:30px 8%}}
+
 </style>
 </head>
 <body>
+<div class="cinematic-intro" aria-hidden="true"><div class="intro-door left"></div><div class="intro-door right"></div><div class="intro-seal"><b>K&amp;P</b><span>A royal beginning · 21 November 2027</span></div></div>
 <div class="top-rule"></div><div class="petal-layer" id="petals" aria-hidden="true"></div>
 <nav class="nav" aria-label="Main navigation">
 <a class="brand" href="#home"><span class="brand-seal">K&amp;P</span><span class="brand-word">KANAN &amp; PAYEL</span></a>
