@@ -429,6 +429,27 @@ nav{margin-bottom:8px!important;box-shadow:0 0 24px #edb76c22!important}nav .lin
 @keyframes dateGoldGlow{to{text-shadow:0 1px 3px #260e22,0 0 15px #ffc65b99}}
 @keyframes dateMintGlow{to{text-shadow:0 1px 3px #260e22,0 0 14px #7ce9ba88}}
 @media(prefers-reduced-motion:reduce){#home .wedding-seal,#sealDate,#sealTime{animation:none!important}}
+
+/* Stable homepage layout: keep every interactive element in its own grid area. */
+html{scroll-padding-top:125px}
+#home.signature-hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:clamp(16px,3vw,48px);row-gap:16px;min-height:calc(100svh - 116px);height:auto!important;padding:clamp(24px,3vh,45px) clamp(24px,5vw,90px) 24px!important;scroll-margin-top:120px}
+#home .signature-content{grid-column:1;grid-row:1;max-width:100%!important;min-width:0;width:100%;margin:0!important;align-self:center;overflow:visible}
+#home .hero-mini-count{grid-column:2;grid-row:2;position:relative!important;inset:auto!important;justify-self:end;align-self:end;width:min(100%,350px);min-width:0!important;margin:12px 0 0!important}
+#home .signature-scroll{grid-column:1;grid-row:2;position:relative!important;inset:auto!important;transform:none!important;justify-self:center;align-self:end;margin:0;max-width:100%;white-space:normal;text-align:center}
+#home .royal-name{font-size:clamp(38px,5.1vw,94px)!important;white-space:normal!important;overflow-wrap:normal}
+#home .royal-name span{white-space:nowrap}
+#home .hero-love-line{min-height:3.6em;overflow-wrap:break-word}
+#home .signature-actions{flex-wrap:wrap}
+#home .signature-scene img{object-position:center 34%}
+#home .hero-count-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#home .hero-count-grid>div{min-width:0}
+#home .hero-count-grid strong{font-size:clamp(19px,2vw,28px)}
+#musicDock{position:relative!important;inset:auto!important;transform:none!important;min-width:0}
+#musicDock .wedding-tools{position:relative!important;inset:auto!important;transform:none!important}
+@media(min-width:761px) and (max-height:850px){#home.signature-hero{padding-top:22px!important;row-gap:12px}#home .signature-bn{margin:4px 0!important}#home .signature-caption{margin-bottom:6px!important}#home .hero-love-line{margin:4px auto 8px!important}#home .signature-welcome{margin:8px 0!important}}
+@media(max-width:900px){html{scroll-padding-top:105px}#home.signature-hero{scroll-margin-top:105px}}
+@media(max-width:760px){#home.signature-hero{display:flex!important;flex-direction:column;align-items:center;gap:0;min-height:0!important;padding:0 18px 25px!important;scroll-margin-top:100px}#home .signature-scene{position:relative;inset:auto;width:calc(100% + 36px);height:clamp(260px,48svh,440px);margin:0 -18px;flex-shrink:0}#home .signature-scene img{width:100%;height:100%;object-fit:cover}#home .signature-content{margin:-20px auto 0!important}#home .royal-name{font-size:clamp(34px,9.3vw,65px)!important}#home .hero-mini-count{width:min(100%,350px);margin:22px auto 0!important}#home .signature-scroll{display:none!important}#home .hero-count-grid strong{font-size:23px}#home .hero-love-line{min-height:4.7em}}
+@media(max-width:360px){#home .hero-count-grid{gap:4px}#home .hero-count-grid>div{padding:7px 2px}#home .hero-count-grid strong{font-size:20px}#home .royal-name{font-size:34px!important}}
 </style></head>
 <body class="intro-lock"><noscript><style>#grandOpening{display:none!important}body.intro-lock{overflow:auto!important}.reveal{opacity:1!important;transform:none!important}.wedding-tools,.mobile-chapters,#chapterMenu,#siteLanguage{display:none!important}</style></noscript>
 <div id="grandOpening" aria-label="Wedding invitation opening animation"><div class="curtain"></div><div class="curtain right"></div><div class="intro-center"><div class="envelope-art" aria-hidden="true"><div class="envelope-paper">ॐ<br>শুভ বিবাহ</div><div class="envelope-flap"></div><div class="envelope-front"></div><div class="envelope-stamp">K♥P</div></div><div class="intro-emblem">ॐ</div><div class="intro-kicker">॥ श्री गणेशाय नमः ॥</div><h2>কানন <span style="color:#d9b879">♥</span> পায়েল</h2><div class="intro-sub bn">॥ শ্রীশ্রী গণেশায় নমঃ ॥</div><p class="intro-quote bn">মঙ্গলময় শঙ্খধ্বনি ও উলুধ্বনির পবিত্র আবাহনে<br><span class="intro-mantra">“মঙ্গলং ভগবান বিষ্ণুঃ, মঙ্গলং গরুড়ধ্বজঃ।”</span><br>“সাতপাকে বাঁধা পড়ুক দুটি প্রাণ,<br>অগ্নিসাক্ষী থাকুক চিরন্তন ভালোবাসার বন্ধন।”</p><div class="intro-rule"></div><div class="intro-date bn">❀ ॐ ❀<br>আমাদের বিয়েতে আপনাদের সাদর নিমন্ত্রণ<br><br>২১ নভেম্বর ২০২৭ · ১১:০০ PM</div><button type="button" class="intro-open"><span class="wax-seal" aria-hidden="true"><span>K</span><span>♥</span><span>P</span></span><span>নিমন্ত্রণপত্র খুলুন · সানাই সহ</span></button></div><button class="intro-skip" type="button" aria-label="Skip opening animation">সরাসরি প্রবেশ করুন</button></div>
@@ -702,4 +723,8 @@ function syncDockLanguage(){document.getElementById("musicTrackTitle").textConte
 dockExpand.addEventListener("click",()=>{const open=dockExtra.classList.toggle("music-open");dockExpand.setAttribute("aria-expanded",String(open));dockExpand.textContent=open?"⌃":"⌄"});
 dockSeek.addEventListener("input",()=>{if(Number.isFinite(music.duration)&&music.duration>0)music.currentTime=Number(dockSeek.value)/1000*music.duration});dockMute.addEventListener("click",()=>{music.muted=!music.muted;syncDock()});
 ["play","pause","ended","timeupdate","loadedmetadata","durationchange","volumechange"].forEach(event=>music.addEventListener(event,syncDock));langSelect.addEventListener("change",syncDockLanguage);syncDockLanguage();
+
+/* Keep Home navigation clear of the sticky header without changing other chapters. */
+document.querySelectorAll('a[href="#home"]').forEach(a=>a.addEventListener("click",()=>{requestAnimationFrame(()=>{window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})})}));
+if(location.hash==="#home"){requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"instant"}))}
 </script></body></html>
