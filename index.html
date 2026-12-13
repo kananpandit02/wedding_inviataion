@@ -391,6 +391,13 @@ nav{margin-bottom:8px!important;box-shadow:0 0 24px #edb76c22!important}nav .lin
 @media(min-width:761px){#home .royal-name{font-size:clamp(44px,5.25vw,94px)!important}}
 @media(max-width:760px){#home .royal-name{font-size:clamp(31px,9.3vw,65px)!important;white-space:normal}}
 @media(forced-colors:active){#home .royal-name span{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;filter:none!important}}
+
+/* Readable rotating romantic headline */
+#home .hero-love-line{display:grid;place-items:center;min-height:3.1em;max-width:100%;width:100%;margin:6px auto 12px!important;padding:6px 12px;font-size:clamp(17px,1.55vw,23px)!important;font-weight:600;line-height:1.55!important;color:#fff1bd!important;background:linear-gradient(90deg,transparent,#25112cbb 18%,#25112cbb 82%,transparent);text-shadow:0 2px 4px #19091e;letter-spacing:normal}
+#home .hero-love-line.hero-quote-reveal{animation:heroQuoteReveal .7s ease both!important}
+@keyframes heroQuoteReveal{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:760px){#home .hero-love-line{font-size:17px!important;min-height:3.6em;padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){#home .hero-love-line{animation:none!important}}
 </style></head>
 <body class="intro-lock"><noscript><style>#grandOpening{display:none!important}body.intro-lock{overflow:auto!important}.reveal{opacity:1!important;transform:none!important}.wedding-tools,.mobile-chapters,#chapterMenu,#siteLanguage{display:none!important}</style></noscript>
 <div id="grandOpening" aria-label="Wedding invitation opening animation"><div class="curtain"></div><div class="curtain right"></div><div class="intro-center"><div class="envelope-art" aria-hidden="true"><div class="envelope-paper">ॐ<br>শুভ বিবাহ</div><div class="envelope-flap"></div><div class="envelope-front"></div><div class="envelope-stamp">K♥P</div></div><div class="intro-emblem">ॐ</div><div class="intro-kicker">॥ श्री गणेशाय नमः ॥</div><h2>কানন <span style="color:#d9b879">♥</span> পায়েল</h2><div class="intro-sub bn">॥ শ্রীশ্রী গণেশায় নমঃ ॥</div><p class="intro-quote bn">মঙ্গলময় শঙ্খধ্বনি ও উলুধ্বনির পবিত্র আবাহনে<br><span class="intro-mantra">“মঙ্গলং ভগবান বিষ্ণুঃ, মঙ্গলং গরুড়ধ্বজঃ।”</span><br>“সাতপাকে বাঁধা পড়ুক দুটি প্রাণ,<br>অগ্নিসাক্ষী থাকুক চিরন্তন ভালোবাসার বন্ধন।”</p><div class="intro-rule"></div><div class="intro-date bn">❀ ॐ ❀<br>আমাদের বিয়েতে আপনাদের সাদর নিমন্ত্রণ<br><br>২১ নভেম্বর ২০২৭ · ১১:০০ PM</div><button type="button" class="intro-open"><span class="wax-seal" aria-hidden="true"><span>K</span><span>♥</span><span>P</span></span><span>নিমন্ত্রণপত্র খুলুন · সানাই সহ</span></button></div><button class="intro-skip" type="button" aria-label="Skip opening animation">সরাসরি প্রবেশ করুন</button></div>
@@ -636,4 +643,12 @@ function syncLoveLanguage(){document.getElementById("heroLoveLine").textContent=
 langSelect.addEventListener("change",syncLoveLanguage);syncLoveLanguage();
 if("IntersectionObserver"in window){const loveObserver=new IntersectionObserver(es=>{loveVisible=es[0].isIntersecting;loveGallery.classList.toggle("quote-offscreen",!loveVisible);scheduleLoveQuote()});loveObserver.observe(loveGallery)}else{loveVisible=true;scheduleLoveQuote()}
 document.addEventListener("visibilitychange",scheduleLoveQuote);
+
+/* Hero quotes rotate only when visible, keeping text readable between reveals. */
+const heroLoveText=document.getElementById("heroLoveLine");let heroLoveIndex=1,heroLoveTimer=null,heroLoveVisible=false;
+const heroLoveWords=[loveWords[0],loveWords[1],loveWords[2],loveWords[3],loveWords[4],loveWords[5]];
+function renderHeroLove(animate){heroLoveText.textContent=pickWords(heroLoveWords[heroLoveIndex]).replace("\n"," ");heroLoveText.classList.remove("hero-quote-reveal");if(animate&&!reduce){void heroLoveText.offsetWidth;heroLoveText.classList.add("hero-quote-reveal")}}
+function scheduleHeroLove(){clearInterval(heroLoveTimer);heroLoveTimer=null;if(heroLoveVisible&&!document.hidden&&!reduce&&!heroLoveText.closest("[hidden]")&&intro.classList.contains("done"))heroLoveTimer=setInterval(()=>{heroLoveIndex=(heroLoveIndex+1)%heroLoveWords.length;renderHeroLove(true)},7500)}
+if("IntersectionObserver"in window){const hqo=new IntersectionObserver(entries=>{heroLoveVisible=entries[0].isIntersecting;scheduleHeroLove()});hqo.observe(heroLoveText)}else{heroLoveVisible=true}
+new MutationObserver(scheduleHeroLove).observe(intro,{attributes:true,attributeFilter:["class"]});document.addEventListener("visibilitychange",scheduleHeroLove);langSelect.addEventListener("change",()=>{renderHeroLove(false);scheduleHeroLove()});renderHeroLove(false);scheduleHeroLove();
 </script></body></html>
