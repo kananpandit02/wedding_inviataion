@@ -450,6 +450,74 @@ html{scroll-padding-top:125px}
 @media(max-width:900px){html{scroll-padding-top:105px}#home.signature-hero{scroll-margin-top:105px}}
 @media(max-width:760px){#home.signature-hero{display:flex!important;flex-direction:column;align-items:center;gap:0;min-height:0!important;padding:0 18px 25px!important;scroll-margin-top:100px}#home .signature-scene{position:relative;inset:auto;width:calc(100% + 36px);height:clamp(260px,48svh,440px);margin:0 -18px;flex-shrink:0}#home .signature-scene img{width:100%;height:100%;object-fit:cover}#home .signature-content{margin:-20px auto 0!important}#home .royal-name{font-size:clamp(34px,9.3vw,65px)!important}#home .hero-mini-count{width:min(100%,350px);margin:22px auto 0!important}#home .signature-scroll{display:none!important}#home .hero-count-grid strong{font-size:23px}#home .hero-love-line{min-height:4.7em}}
 @media(max-width:360px){#home .hero-count-grid{gap:4px}#home .hero-count-grid>div{padding:7px 2px}#home .hero-count-grid strong{font-size:20px}#home .royal-name{font-size:34px!important}}
+
+/* Shared Royal Aurora chapter system; homepage remains untouched. */
+main{background:#25112c;color:#fff1df}
+main>section{--chapter-accent:#efc77e;--chapter-glow:#843b6966;--chapter-bg:#32132e;--chapter-panel:#481c3a;position:relative;isolation:isolate;padding:clamp(48px,7vw,100px) clamp(18px,5vw,80px)!important;background:radial-gradient(ellipse at 12% 12%,var(--chapter-glow),transparent 50%),linear-gradient(135deg,var(--chapter-bg),#211125 80%)!important;border-top:1px solid #e9bd7944;color:#fff1df!important;scroll-margin-top:110px}
+main>section:after{content:"";position:absolute;inset:12px;border:1px solid #e8bd7940;border-radius:20px;pointer-events:none;z-index:-1}
+main>section .wrap{max-width:1180px;margin-inline:auto}
+main .section-head{margin-bottom:clamp(24px,4vw,44px);text-align:center}
+main .section-head h2{color:#ffd0e4!important;font-size:clamp(29px,4.5vw,54px)!important;line-height:1.4;text-shadow:0 2px 10px #14091d55}
+main .section-head p{color:#f5e3d4!important;font-size:clamp(15px,1.5vw,19px)}
+main .section-head .chapter-tag,main .section-head .kicker{color:var(--chapter-accent)!important;letter-spacing:.13em}
+main .section-head:after{content:"❦ ━━━ ♡ ━━━ ❦";display:block;color:var(--chapter-accent);font-size:17px;margin-top:15px;animation:chapterShine 4s ease-in-out infinite alternate}
+main .world-layer{opacity:.85}
+#couple{--chapter-accent:#c5ebce;--chapter-bg:#233c35;--chapter-glow:#65876b66;--chapter-panel:#304b40}
+#journey{--chapter-accent:#dec0fa;--chapter-bg:#28183f;--chapter-glow:#9560cb66;--chapter-panel:#38234d}
+#invitation{--chapter-accent:#ffcf86;--chapter-bg:#50192f;--chapter-glow:#bd576a66;--chapter-panel:#5c203b}
+#story{--chapter-accent:#f2c4d6;--chapter-bg:#47233c;--chapter-glow:#b87b9b66;--chapter-panel:#562a48}
+#date{--chapter-accent:#b9ead5;--chapter-bg:#1b2545;--chapter-glow:#7365b766;--chapter-panel:#302a50}
+#rituals{--chapter-accent:#ffd592;--chapter-bg:#4c2534;--chapter-glow:#c78a5366}
+#venue{--chapter-accent:#bcebd3;--chapter-bg:#203b37;--chapter-glow:#579c7966;--chapter-panel:#2c4840}
+#rsvp{--chapter-accent:#ffd1e4;--chapter-bg:#4c1937;--chapter-glow:#b85c8c66}
+#blessings{--chapter-accent:#f3c2e8;--chapter-bg:#352047;--chapter-glow:#8866b466;--chapter-panel:#492c55}
+#finale{--chapter-accent:#ffd58b;--chapter-bg:#26183e;--chapter-glow:#a05c8c66}
+#creator{--chapter-accent:#bfcdf8;--chapter-bg:#211b35;--chapter-glow:#6e69ac66;--chapter-panel:#332845}
+main .person-card,main .journey-list details,main .date-item,main .venue-copy,main .guest-note,main .dev-profile{background:linear-gradient(145deg,var(--chapter-panel),#241127)!important;border:1px solid #e9bf7b88!important;border-radius:22px!important;box-shadow:0 14px 36px #11091d44!important;color:#fff0df!important;min-width:0}
+main .person-card{padding:clamp(12px,2vw,22px)}
+main .person-card img{border:1px solid #e9bf7b99;border-radius:48% 48% 14px 14px / 24% 24% 14px 14px;object-fit:cover}
+main .person-card h3{color:#ffdb92!important}main .person-card:nth-child(2) h3{color:#ffc1df!important}
+main .person-card p,main .journey-list details p,main .date-item span,main .venue-copy p,main .dev-profile p{color:#f4dfd3!important}
+main .journey-list summary{color:#fce5be!important}
+main .journey-list summary span{color:#ffd28b!important}
+main .letter{background:linear-gradient(135deg,#68233e,#38142d 58%,#5d2039)!important;border:2px solid #e9bf7b!important;border-radius:28px!important;color:#fff0df!important;box-shadow:0 0 0 5px #efc47718,0 20px 50px #180b254d!important}
+main .letter p,main .letter .en,main .letter .shloka-meaning{color:#fff1dd!important}
+main .letter .mantra,main .letter .wedding-shloka,main .letter .shloka-bn,main .letter .letter-divider{color:#ffda98!important}
+main .letter .names-bn{color:#ffd0e4!important}
+main .story-photo,main .venue-photo,main .ritual-photo{border:1px solid #e9bf7b99!important;border-radius:18px!important;overflow:hidden}
+main .coverflow-tools span{color:#ffdfb8!important}
+main .date-item{padding:22px 14px!important}
+main .date-item .symbol,main .date-item small{color:var(--chapter-accent)!important}
+main .date-item strong{color:#ffda98!important}
+main .date-item:nth-child(2) strong{color:#baffdf!important}
+main .date-item:nth-child(3) strong{color:#ffc2df!important}
+main .count-title{color:#ffd4e7!important}
+main .countdown .time{background:radial-gradient(circle,#74335288,#28162f)!important;color:#fff0df!important}
+main .countdown .time strong{color:#ffe0a2!important}
+main .countdown .time span{color:#ffe7d8!important}
+main .ritual{border:1px solid #efc47799!important;border-radius:22px!important;padding-bottom:15px;box-shadow:0 12px 30px #10091e55!important;color:#fff1df!important}
+main .ritual:nth-child(1){background:linear-gradient(145deg,#754819,#392319)!important}
+main .ritual:nth-child(2){background:linear-gradient(145deg,#722742,#38152d)!important}
+main .ritual:nth-child(3){background:linear-gradient(145deg,#32614a,#22372f)!important}
+main .ritual h3{color:#ffe09f!important}main .ritual p,main .ritual details{color:#fff1df!important}main .ritual summary{color:#ffd2e5!important}
+main .venue-copy{padding:clamp(20px,3vw,34px)}
+main .venue-copy h2,main .dev-copy h2,main .dev-profile h3{color:#ffda9d!important}
+main .venue-copy .kicker,main .dev-kicker,main .dev-profile>span{color:var(--chapter-accent)!important}
+main .message,main .rsvp .english,main .dev-copy p,main #blessingStatus{color:#fff1df!important}
+main .rsvp .sign{color:#ffd0e4!important}
+main .blessing-grid button{background:linear-gradient(135deg,#5d3154,#34213e)!important;border-color:#e9bf7b88!important;color:#ffebd4!important}
+main .blessing-grid button span{color:#ffd68f}main .blessing-grid button:nth-child(even) span{color:#ffc0de}
+main .guest-note label,main .guest-note small,main .guest-note summary{color:#fff1df!important}
+main .guest-note textarea{background:#fff7ed!important;color:#35182e!important}
+main .album-controls button,main .film-replay,main .map,main .dev-contact,main .guest-note button,main .coverflow-tools button{border:1px solid #ffd998!important;background:linear-gradient(135deg,#fff0ba,#e8b46a)!important;color:#38192d!important;border-radius:28px!important;min-height:44px;font-weight:600;box-shadow:0 4px 15px #e9bf7b22;transition:transform .2s,box-shadow .2s}
+main .album-controls button:hover,main .film-replay:hover,main .map:hover,main .dev-contact:hover,main .guest-note button:hover{transform:translateY(-2px);box-shadow:0 5px 24px #e9bf7b44}
+main .dev-profile a{color:#ffda98!important}
+main .dev-profile img{max-width:100%;height:auto;object-fit:contain}
+main .dev-inner{gap:clamp(20px,4vw,45px)}
+main .world-layer:not(.world-running)~.wrap .section-head:after{animation-play-state:paused}
+@keyframes chapterShine{to{text-shadow:0 0 14px currentColor}}
+@media(max-width:760px){main>section{padding:42px 18px!important;scroll-margin-top:100px}main>section:after{inset:7px;border-radius:14px}main .section-head h2{font-size:30px!important}main .section-head:after{margin-top:9px}main .person-card,main .venue-copy,main .dev-profile{border-radius:17px!important}main .letter{padding:24px 16px!important;border-radius:20px!important}main .date-item{padding:16px 10px!important}main .dev-inner{min-width:0}main .countdown{flex-wrap:wrap;justify-content:center}}
+@media(prefers-reduced-motion:reduce){main .section-head:after{animation:none!important}main .album-controls button:hover,main .film-replay:hover,main .map:hover,main .dev-contact:hover{transform:none}}
 </style></head>
 <body class="intro-lock"><noscript><style>#grandOpening{display:none!important}body.intro-lock{overflow:auto!important}.reveal{opacity:1!important;transform:none!important}.wedding-tools,.mobile-chapters,#chapterMenu,#siteLanguage{display:none!important}</style></noscript>
 <div id="grandOpening" aria-label="Wedding invitation opening animation"><div class="curtain"></div><div class="curtain right"></div><div class="intro-center"><div class="envelope-art" aria-hidden="true"><div class="envelope-paper">ॐ<br>শুভ বিবাহ</div><div class="envelope-flap"></div><div class="envelope-front"></div><div class="envelope-stamp">K♥P</div></div><div class="intro-emblem">ॐ</div><div class="intro-kicker">॥ श्री गणेशाय नमः ॥</div><h2>কানন <span style="color:#d9b879">♥</span> পায়েল</h2><div class="intro-sub bn">॥ শ্রীশ্রী গণেশায় নমঃ ॥</div><p class="intro-quote bn">মঙ্গলময় শঙ্খধ্বনি ও উলুধ্বনির পবিত্র আবাহনে<br><span class="intro-mantra">“মঙ্গলং ভগবান বিষ্ণুঃ, মঙ্গলং গরুড়ধ্বজঃ।”</span><br>“সাতপাকে বাঁধা পড়ুক দুটি প্রাণ,<br>অগ্নিসাক্ষী থাকুক চিরন্তন ভালোবাসার বন্ধন।”</p><div class="intro-rule"></div><div class="intro-date bn">❀ ॐ ❀<br>আমাদের বিয়েতে আপনাদের সাদর নিমন্ত্রণ<br><br>২১ নভেম্বর ২০২৭ · ১১:০০ PM</div><button type="button" class="intro-open"><span class="wax-seal" aria-hidden="true"><span>K</span><span>♥</span><span>P</span></span><span>নিমন্ত্রণপত্র খুলুন · সানাই সহ</span></button></div><button class="intro-skip" type="button" aria-label="Skip opening animation">সরাসরি প্রবেশ করুন</button></div>
