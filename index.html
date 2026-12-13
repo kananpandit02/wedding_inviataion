@@ -379,6 +379,18 @@ nav{margin-bottom:8px!important;box-shadow:0 0 24px #edb76c22!important}nav .lin
 @keyframes loveLineIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes quoteAmbient{to{transform:translate(5%,3%) rotate(5deg)}}
 @media(max-width:760px){.hero-love-line{font-size:15px;margin:4px auto 9px}.love-quote-gallery{padding:25px 14px 18px!important}#rotatingLoveQuote{font-size:22px;min-height:3.5em}.quote-controls{gap:0}.quote-controls #quoteDots{gap:0}#quoteDots button{min-width:25px}}
 @media(prefers-reduced-motion:reduce){.hero-love-line,.quote-ambient,#rotatingLoveQuote{animation:none!important}}
+
+/* Prevent italic glyph clipping and improve name contrast */
+#home .royal-name{overflow:visible!important;letter-spacing:-.035em!important;line-height:1.24!important;padding:0 .12em!important;white-space:nowrap}
+#home .royal-name .name-left,#home .royal-name .name-right{overflow:visible!important;padding:0 .09em .07em .025em;margin-right:-.07em;line-height:1.24;background-clip:text;-webkit-background-clip:text}
+#home .royal-name .name-left{background-image:linear-gradient(115deg,#ffd16d 0%,#fff5d5 35%,#ffc65a 65%,#ffe9ac 100%);filter:drop-shadow(0 2px 1px #51271c) drop-shadow(0 0 8px #ffbd5655)}
+#home .royal-name .name-right{background-image:linear-gradient(115deg,#ff91bd 0%,#fff0f5 35%,#ff9ec8 65%,#ffd9e9 100%);filter:drop-shadow(0 2px 1px #661a43) drop-shadow(0 0 9px #ff82bc55)}
+#home .royal-name i{color:#ffdc86!important}
+#home .signature-bn{color:#ffd0e1!important;text-shadow:0 1px 4px #381329,0 0 12px #ff83b244}
+#home .hero-love-line{color:#ffe4ad!important}
+@media(min-width:761px){#home .royal-name{font-size:clamp(44px,5.25vw,94px)!important}}
+@media(max-width:760px){#home .royal-name{font-size:clamp(31px,9.3vw,65px)!important;white-space:normal}}
+@media(forced-colors:active){#home .royal-name span{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;filter:none!important}}
 </style></head>
 <body class="intro-lock"><noscript><style>#grandOpening{display:none!important}body.intro-lock{overflow:auto!important}.reveal{opacity:1!important;transform:none!important}.wedding-tools,.mobile-chapters,#chapterMenu,#siteLanguage{display:none!important}</style></noscript>
 <div id="grandOpening" aria-label="Wedding invitation opening animation"><div class="curtain"></div><div class="curtain right"></div><div class="intro-center"><div class="envelope-art" aria-hidden="true"><div class="envelope-paper">ॐ<br>শুভ বিবাহ</div><div class="envelope-flap"></div><div class="envelope-front"></div><div class="envelope-stamp">K♥P</div></div><div class="intro-emblem">ॐ</div><div class="intro-kicker">॥ श्री गणेशाय नमः ॥</div><h2>কানন <span style="color:#d9b879">♥</span> পায়েল</h2><div class="intro-sub bn">॥ শ্রীশ্রী গণেশায় নমঃ ॥</div><p class="intro-quote bn">মঙ্গলময় শঙ্খধ্বনি ও উলুধ্বনির পবিত্র আবাহনে<br><span class="intro-mantra">“মঙ্গলং ভগবান বিষ্ণুঃ, মঙ্গলং গরুড়ধ্বজঃ।”</span><br>“সাতপাকে বাঁধা পড়ুক দুটি প্রাণ,<br>অগ্নিসাক্ষী থাকুক চিরন্তন ভালোবাসার বন্ধন।”</p><div class="intro-rule"></div><div class="intro-date bn">❀ ॐ ❀<br>আমাদের বিয়েতে আপনাদের সাদর নিমন্ত্রণ<br><br>২১ নভেম্বর ২০২৭ · ১১:০০ PM</div><button type="button" class="intro-open"><span class="wax-seal" aria-hidden="true"><span>K</span><span>♥</span><span>P</span></span><span>নিমন্ত্রণপত্র খুলুন · সানাই সহ</span></button></div><button class="intro-skip" type="button" aria-label="Skip opening animation">সরাসরি প্রবেশ করুন</button></div>
